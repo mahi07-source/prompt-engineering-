@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VCube - Video Streaming Platform</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="logo-icon">▶</span>
+        <h2>VCube</h2>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search videos...">
+        <button onclick="searchVideos()">🔍</button>
+    </div>
+
+    <div class="header-actions">
+        <button onclick="toggleTheme()">🌙</button>
+        <button onclick="openUpload()">＋ Create</button>
+        <div class="profile">V</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <button onclick="showPage('Home')">🏠 Home</button>
+        <button onclick="showPage('Shorts')">🎬 Shorts</button>
+        <button onclick="showPage('Subscriptions')">📺 Subscriptions</button>
+
+        <hr>
+
+        <h3>You</h3>
+
+        <button onclick="showPage('History')">🕒 History</button>
+        <button onclick="showPage('Playlists')">📂 Playlists</button>
+        <button onclick="showPage('Watch Later')">⏰ Watch Later</button>
+        <button onclick="showPage('Liked Videos')">👍 Liked Videos</button>
+
+        <hr>
+
+        <h3>Explore</h3>
+
+        <button onclick="filterCategory('Music')">🎵 Music</button>
+        <button onclick="filterCategory('Gaming')">🎮 Gaming</button>
+        <button onclick="filterCategory('Education')">📚 Education</button>
+        <button onclick="filterCategory('Technology')">💻 Technology</button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="categories" id="categories">
+
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Music')">Music</button>
+            <button onclick="filterCategory('Gaming')">Gaming</button>
+            <button onclick="filterCategory('Education')">Education</button>
+            <button onclick="filterCategory('Technology')">Technology</button>
+            <button onclick="filterCategory('Entertainment')">Entertainment</button>
+
+        </div>
+
+        <h2 id="pageTitle">Recommended Videos</h2>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+    </main>
+
+</div>
+
+<!-- VIDEO PLAYER -->
+
+<div class="modal" id="videoModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeVideo()">✖</button>
+
+        <div id="videoPlayer"></div>
+
+        <h2 id="videoTitle"></h2>
+
+        <div class="video-actions">
+
+            <button onclick="likeVideo()">👍 Like</button>
+            <button onclick="dislikeVideo()">👎 Dislike</button>
+            <button onclick="saveLater()">⏰ Watch Later</button>
+            <button onclick="shareVideo()">↗ Share</button>
+            <button onclick="subscribe()">🔔 Subscribe</button>
+
+        </div>
+
+        <div class="description">
+            <p id="videoDescription"></p>
+        </div>
+
+        <h3>Comments</h3>
+
+        <form id="commentForm">
+
+            <input type="text" id="commentInput"
+                   placeholder="Add a comment..." required>
+
+            <button type="submit">Comment</button>
+
+        </form>
+
+        <div id="commentsList"></div>
+
+    </div>
+
+</div>
+
+<!-- UPLOAD VIDEO -->
+
+<div class="modal" id="uploadModal">
+
+    <div class="modal-content upload-box">
+
+        <button class="close" onclick="closeUpload()">✖</button>
+
+        <h2>Upload Your Video</h2>
+
+        <form id="uploadForm">
+
+            <label>Video File</label>
+            <input type="file" id="videoFile" accept="video/*" required>
+
+            <label>Video Title</label>
+            <input type="text" id="uploadTitle"
+                   placeholder="Enter video title" required>
+
+            <label>Description</label>
+            <textarea id="uploadDescription"
+                      placeholder="Enter description"></textarea>
+
+            <label>Category</label>
+
+            <select id="uploadCategory">
+                <option>Music</option>
+                <option>Gaming</option>
+                <option>Education</option>
+                <option>Technology</option>
+                <option>Entertainment</option>
+            </select>
+
+            <button type="submit">Publish Video</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT: LOAD ONLY ONCE -->
+
+<script src="./script.js" defer></script>
+
+</body>
+</html>
